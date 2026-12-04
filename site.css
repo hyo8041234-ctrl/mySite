@@ -1,0 +1,142 @@
+:root {
+  color-scheme: light;
+  --brand: #006241;
+  --accent: #00754a;
+  --house: #1e3932;
+  --uplift: #2b5148;
+  --mint: #d4e9e2;
+  --cream: #f2f0eb;
+  --ceramic: #edebe9;
+  --ink: #202722;
+  --muted: #52605a;
+  --line: #d2d8d3;
+  --card-shadow: 0 0 1px #1e393226, 0 2px 3px #1e393212;
+  background: var(--cream);
+  color: var(--ink);
+  font: 100%/1.6 Inter, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; word-break: keep-all; }
+h1, h2, p { margin: 0; }
+h1, h2 { line-height: 1.2; }
+a { color: var(--brand); text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.wrap {
+  width: min(72rem, calc(100% - 2 * clamp(1rem, 4vw, 2.5rem)));
+  margin-inline: auto;
+}
+
+.site-header {
+  background: #fff;
+  box-shadow: 0 1px 3px #0000001a, 0 2px 2px #0000000f, 0 0 2px #00000012;
+}
+
+.header-inner, .footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  padding-block: .75rem;
+}
+
+.header-inner { min-height: clamp(4rem, 7vw, 6.1875rem); }
+.brand { font-size: 1.25rem; font-weight: 750; }
+.site-header a { text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(.75rem, 3vw, 2rem);
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--uplift);
+  font-size: .9375rem;
+  font-weight: 650;
+}
+
+.button, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .55rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 50px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button[hidden] { display: none; }
+.button:hover, button:hover { background: var(--brand); border-color: var(--brand); }
+.button:active, button:active { transform: scale(.95); }
+.button:focus-visible, button:focus-visible { outline-color: var(--brand); }
+
+.button.secondary, button.secondary {
+  background: transparent;
+  color: var(--brand);
+}
+
+.button.secondary:hover, button.secondary:hover { background: var(--mint); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .button, button { transition: background-color .2s ease, transform .2s ease; }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  margin-block: clamp(1.5rem, 5vw, 4rem);
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ceramic);
+  box-shadow: var(--card-shadow);
+}
+
+.hero-copy { align-self: center; padding: clamp(1.5rem, 5.5vw, 4.5rem); }
+.hero h1 { color: var(--brand); font-size: clamp(2.75rem, 6.5vw, 5rem); font-weight: 650; }
+.category { margin-bottom: .65rem; color: var(--uplift); font-weight: 650; }
+.hero .intro { margin-top: .75rem; font-size: clamp(1.125rem, 2vw, 1.375rem); }
+.hero .button { margin-top: 1.5rem; }
+.hero img { display: block; width: 100%; height: 100%; min-height: 22rem; object-fit: cover; }
+
+.work { background: #fff; }
+.section {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  padding-block: clamp(2.25rem, 6vw, 4rem);
+}
+
+.section h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 600; }
+.section p { max-width: 38ch; color: var(--muted); font-size: 1.125rem; }
+.contact { background: var(--house); color: #fff; }
+.contact p { margin-bottom: .75rem; color: #e1ede7; }
+.contact .button { background: #fff; border-color: #fff; color: var(--brand); overflow-wrap: anywhere; }
+.contact .button:hover { background: var(--mint); border-color: var(--mint); }
+.contact .button:focus-visible { outline-color: #fff; }
+.site-footer {
+  border-top: 1px solid #ffffff26;
+  background: var(--house);
+  color: #e1ede7;
+}
+.footer-inner { padding-block: 1.25rem; }
+
+@media (max-width: 47.99rem) {
+  .hero, .section { grid-template-columns: 1fr; }
+  .hero img { grid-row: 1; height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+}
