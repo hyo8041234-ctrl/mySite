@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>자격증 학습 | 일해야지</title>
+  <script src="./theme.js"></script>
   <link rel="stylesheet" href="./site.css">
   <style>
     .study { max-width: 64rem; padding-block: clamp(2rem, 5vw, 4rem); }
@@ -16,7 +17,7 @@
       margin-bottom: 1rem;
       padding: clamp(1rem, 3vw, 1.5rem);
       border-radius: 12px;
-      background: #fff;
+      background: var(--surface);
       box-shadow: var(--card-shadow);
       overflow-wrap: anywhere;
     }
@@ -29,13 +30,13 @@
       min-width: 0;
       min-height: 2.75rem;
       padding: .45rem .6rem;
-      border: 1px solid #747e78;
+      border: 1px solid var(--input-border);
       border-radius: .35rem;
-      background: #fff;
+      background: var(--surface);
       color: inherit;
       font: inherit;
     }
-    input:user-invalid { border-color: #c82014; background: #fdf4f3; }
+    input:user-invalid { border-color: var(--error); background: var(--error-surface); }
     form > button, .actions { margin-top: 1rem; }
     ul { margin: 0; padding: 0; list-style: none; }
     li { padding-block: .65rem; border-top: 1px solid var(--line); }
@@ -50,6 +51,7 @@
   <header class="site-header">
     <div class="header-inner wrap">
       <a class="brand" href="./index.html">일해야지 홈</a>
+      <button id="theme-toggle" class="secondary" type="button" aria-pressed="false" hidden>다크 모드</button>
     </div>
   </header>
   <main class="study wrap">
